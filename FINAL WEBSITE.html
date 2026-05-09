@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAAM | Blue Action Academy & Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        :root { scroll-behavior: smooth; }
+        
+        /* DYNAMIC THEME TRANSITIONS 
+           Ensures the academy feels like a living organism 
+        */
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden; 
+            transition: background 3s ease-in-out; 
+        }
+        
+        .theme-midnight { background: radial-gradient(circle at top, #0f172a, #020617); }
+        .theme-ocean { background: radial-gradient(circle at top, #082f49, #020617); }
+        .theme-charcoal { background: radial-gradient(circle at top, #1e1b4b, #020617); }
+
+        /* GLASSMORPHISM CORE */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* CATEGORY COLOR REPRESENTATION 
+           Each USP gets its own distinct visual identity
+        */
+        .box-water:hover { 
+            border-color: #38bdf8; 
+            background: rgba(56, 189, 248, 0.07);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.15);
+            transform: translateY(-15px) scale(1.02);
+        }
+        
+        .box-earth:hover { 
+            border-color: #fbbf24; 
+            background: rgba(251, 191, 36, 0.07);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15);
+            transform: translateY(-15px) scale(1.02);
+        }
+        
+        .box-bio:hover { 
+            border-color: #34d399; 
+            background: rgba(52, 211, 153, 0.07);
+            box-shadow: 0 20px 40px rgba(52, 211, 153, 0.15);
+            transform: translateY(-15px) scale(1.02);
+        }
+        
+        .box-energy:hover { 
+            border-color: #f472b6; 
+            background: rgba(244, 114, 182, 0.07);
+            box-shadow: 0 20px 40px rgba(244, 114, 182, 0.15);
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .box-tech:hover { 
+            border-color: #818cf8; 
+            background: rgba(129, 140, 248, 0.07);
+            box-shadow: 0 20px 40px rgba(129, 140, 248, 0.15);
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .box-neuro:hover { 
+            border-color: #a78bfa; 
+            background: rgba(167, 139, 250, 0.07);
+            box-shadow: 0 20px 40px rgba(167, 139, 250, 0.15);
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        /* TYPOGRAPHY AND ACCENTS */
+        .gradient-text { background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .founder-pill { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); padding: 8px 20px; border-radius: 15px; font-weight: 700; color: #38bdf8; font-size: 0.8rem; }
+        .sdg-tag { font-size: 0.65rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; text-transform: uppercase; color: white; }
+        
+        /* SDG COLOR BORDERS */
+        .sdg-4 { border-top: 4px solid #c5192d; } 
+        .sdg-6 { border-top: 4px solid #26bde2; }
+        .sdg-9 { border-top: 4px solid #f36d25; } 
+        .sdg-11 { border-top: 4px solid #f99d1c; } 
+    </style>
+</head>
+<body id="mainBody" class="theme-midnight text-slate-200">
+
+    <nav class="flex items-center justify-between px-10 py-5 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-sky-400 to-indigo-600 p-2 rounded-lg"><i class="fas fa-droplet text-white"></i></div>
+            <span class="text-2xl font-black text-white tracking-tighter">BAAM</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <a href="#innovations" class="hover:text-sky-400 transition">Technical USPs</a>
+            <a href="#sfl" class="hover:text-sky-400 transition">Inclusivity</a>
+            <a href="#location" class="hover:text-sky-400 transition">Location</a>
+            <a href="#sdg-matrix" class="hover:text-sky-400 transition">SDG Impact</a>
+            <a href="#logistics" class="hover:text-sky-400 transition">Logistics</a>
+        </div>
+        <button class="bg-sky-500 hover:bg-sky-400 text-white px-6 py-2 rounded-full font-bold text-sm transition shadow-lg shadow-sky-500/20">Enroll 2026</button>
+    </nav>
+
+    <header class="min-h-[90vh] flex flex-col items-center justify-center text-center px-6">
+        <h1 class="text-5xl md:text-8xl font-black text-white mb-6 tracking-tight leading-tight">
+            Bachelor's Arts of <br><span class="gradient-text text-glow">Academic Mastery</span>
+        </h1>
+        <p class="text-slate-300 text-xl max-w-4xl mb-10 leading-relaxed font-light">
+            Revolutionizing Dubai's educational landscape through climate-responsive architecture, zero-emission logistics, and the pioneering Student-Focused Learning (SFL) model.
+        </p>
+        
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <span class="founder-pill"><i class="fas fa-city mr-2"></i>Aayush: Urbanism</span>
+            <span class="founder-pill"><i class="fas fa-microchip mr-2"></i>Medansh: Tech Hubs</span>
+            <span class="founder-pill"><i class="fas fa-wind mr-2"></i>Anika: Kinetic Systems</span>
+            <span class="founder-pill"><i class="fas fa-leaf mr-2"></i>Batool: Eco-Architecture</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-6">
+            <a href="#innovations" class="bg-white text-slate-900 px-10 py-4 rounded-2xl font-bold hover:bg-sky-100 transition shadow-xl">Explore Technical USPs</a>
+            <a href="#sfl" class="border border-white/20 bg-white/5 px-10 py-4 rounded-2xl font-bold hover:bg-white/10 transition backdrop-blur-sm">SFL Philosophy</a>
+        </div>
+    </header>
+
+    <section id="innovations" class="py-32 px-10 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="text-5xl font-black text-white uppercase mb-4 tracking-tighter">The Innovation <span class="text-sky-500">Grid</span></h2>
+            <p class="text-slate-400">Customized engineering for the unique challenges of the Dubai climate.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <div class="glass-card box-water p-10 rounded-[2.5rem]">
+                <div class="text-sky-400 mb-6"><i class="fas fa-tint text-4xl"></i></div>
+                <h3 class="text-2xl font-extrabold text-white mb-4">Water Absorbing Walls</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">Since we live in Dubai—a naturally humid place—summer months create excessive dew on surfaces. These walls capture that moisture, eliminating insect breeding grounds and harvesting water for sewage control, greywater systems, and irrigation.</p>
+            </div>
+
+            <div class="glass-card box-earth p-10 rounded-[2.5rem]">
+                <div class="text-amber-400 mb-6"><i class="fas fa-mountain text-4xl"></i></div>
+                <h3 class="text-2xl font-extrabold text-white mb-4">Passive Earth Cooling</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">By using the natural insulating properties of the earth, temperatures remain stable and comfortable. This design significantly reduces the need for AC, making the school more energy-efficient and quiet.</p>
+            </div>
+
+            <div class="glass-card box-bio p-10 rounded-[2.5rem]">
+                <div class="text-emerald-400 mb-6"><i class="fas fa-leaf text-4xl"></i></div>
+                <h3 class="text-2xl font-extrabold text-white mb-4">Hydroponic Hallways</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Interactive eco-friendly plant areas built into school hallways. Students learn sustainability hands-on, growing produce for the cafeteria while improving air quality and visual superiority.</p>
+            </div>
+
+            <div class="glass-card box-energy p-10 rounded-[2.5rem]">
+                <div class="text-pink-400 mb-6"><i class="fas fa-recycle text-4xl"></i></div>
+                <h3 class="text-2xl font-extrabold text-white mb-4">The Bioenergy Hub</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Our circular engine. Transforms cafeteria waste into nutrient-rich fertilizer through onsite anaerobic digestion. This captures methane for energy, proving that a zero-landfill school is a functional reality.</p>
+            </div>
+
+            <div class="glass-card box-tech p-10 rounded-[2.5rem]">
+                <div class="text-indigo-400 mb-6"><i class="fas fa-bolt text-4xl"></i></div>
+                <h3 class="text-2xl font-extrabold text-white mb-4">Kinetic Pipe Net</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Every drop of moving water generates power. Embedded micro-turbines harvest kinetic energy from the greywater flow to support the school's low-voltage digital infrastructure.</p>
+            </div>
+
+            <div class="glass-card box-neuro p-10 rounded-[2.5rem]">
+                <div class="text-purple-400 mb-6"><i class="fas fa-brain text-4xl"></i></div>
+                <h3 class="text-2xl font-extrabold text-white mb-4">Neural Focus Pods</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Adaptive study environments that utilize biometric feedback to adjust oxygen levels and lighting spectrums, tailoring the atmosphere to a student's specific learning state.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="sfl" class="py-32 px-10 bg-sky-900/5 border-y border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+            <div class="lg:w-1/2">
+                <h2 class="text-5xl font-black text-white mb-8 uppercase tracking-tighter">The SFL <span class="text-sky-500">Inclusivity Focus</span></h2>
+                <p class="text-slate-300 text-xl mb-8 leading-relaxed">Inclusivity is our core. We recognize that every student uses different learning mechanisms, which is why we have dedicated a specific department for a wide range of students.</p>
+                <p class="text-slate-400 text-lg leading-relaxed mb-8">Through adaptive and flexible learning spaces, we ensure that students are supported and feel understood. Our goal is to create an uplifted community through specialized subcategories of educational support.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10 flex items-center gap-4">
+                        <i class="fas fa-check-circle text-sky-400"></i><span class="font-bold">100% Adaptive Design</span>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10 flex items-center gap-4">
+                        <i class="fas fa-heart text-sky-400"></i><span class="font-bold">Empowered Community</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 grid grid-cols-2 gap-6">
+                <div class="glass-card p-10 rounded-3xl text-center box-neuro">
+                    <i class="fas fa-hand-holding-heart text-purple-400 text-4xl mb-4"></i>
+                    <p class="font-black text-white uppercase text-xs tracking-widest">Support Dept.</p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl text-center box-tech">
+                    <i class="fas fa-vector-square text-indigo-400 text-4xl mb-4"></i>
+                    <p class="font-black text-white uppercase text-xs tracking-widest">Flexible Labs</p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl text-center box-water">
+                    <i class="fas fa-universal-access text-sky-400 text-4xl mb-4"></i>
+                    <p class="font-black text-white uppercase text-xs tracking-widest">Universal Design</p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl text-center box-bio">
+                    <i class="fas fa-lightbulb text-emerald-400 text-4xl mb-4"></i>
+                    <p class="font-black text-white uppercase text-xs tracking-widest">Learning Styles</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="py-32 px-10">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-5xl font-black text-white mb-8 uppercase tracking-tighter">Strategic <span class="text-sky-500">Dubai Hub</span></h2>
+                <p class="text-slate-300 text-lg mb-10 leading-relaxed">
+                    Based in <strong>Dubai Silicon Oasis (DSO)</strong>, our campus sits at the intersection of technology and academia. DSO's 7.2 km² infrastructure supports our zero-emission logistics and energy-independent goals.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex justify-between p-8 glass-card rounded-3xl border-l-8 border-sky-500">
+                        <div class="flex flex-col"><span class="text-white font-bold text-xl">Academic City</span><span class="text-slate-500 text-sm uppercase">Proximity</span></div>
+                        <span class="text-sky-400 font-black text-2xl self-center">5 MINS</span>
+                    </div>
+                    <div class="flex justify-between p-8 glass-card rounded-3xl border-l-8 border-sky-500">
+                        <div class="flex flex-col"><span class="text-white font-bold text-xl">International City</span><span class="text-slate-500 text-sm uppercase">Proximity</span></div>
+                        <span class="text-sky-400 font-black text-2xl self-center">10 MINS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-sky-500/20 blur-3xl rounded-full opacity-50 group-hover:opacity-100 transition duration-1000"></div>
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=1000" class="rounded-[4rem] relative z-10 border-2 border-white/10 grayscale hover:grayscale-0 transition duration-1000 shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <section id="sdg-matrix" class="py-32 px-10 border-y border-white/5 bg-slate-950/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black text-white uppercase tracking-tighter">SDG Impact <span class="text-sky-500">Matrix</span></h2>
+                <p class="text-slate-400 mt-4">BAAM Academy actively counters the most critical UN Sustainable Development Goals.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="glass-card p-10 rounded-[3rem] sdg-4">
+                    <span class="bg-red-600 sdg-tag">Goal 4: Quality Education</span>
+                    <h4 class="mt-6 text-2xl font-bold text-white uppercase">Climate Architecture Pedagogy</h4>
+                    <p class="text-slate-400 mt-4 leading-relaxed">Transforming the school building into a "Living Classroom" where students monitor real-time carbon data and soil health.</p>
+                </div>
+                <div class="glass-card p-10 rounded-[3rem] sdg-6">
+                    <span class="bg-sky-400 sdg-tag">Goal 6: Clean Water</span>
+                    <h4 class="mt-6 text-2xl font-bold text-white uppercase">Atmospheric Water Harvesting</h4>
+                    <p class="text-slate-400 mt-4 leading-relaxed">Achieving water independence through dew capture from water-absorbing walls and comprehensive greywater loops.</p>
+                </div>
+                <div class="glass-card p-10 rounded-[3rem] sdg-9">
+                    <span class="bg-orange-500 sdg-tag">Goal 9: Innovation</span>
+                    <h4 class="mt-6 text-2xl font-bold text-white uppercase">Anaerobic Systems</h4>
+                    <p class="text-slate-400 mt-4 leading-relaxed">Integrating onsite anaerobic digesters and kinetic plumbing to pioneer new standards in industrial innovation.</p>
+                </div>
+                <div class="glass-card p-10 rounded-[3rem] sdg-11">
+                    <span class="bg-amber-600 sdg-tag">Goal 11: Sustainable Cities</span>
+                    <h4 class="mt-6 text-2xl font-bold text-white uppercase">Zero-Landfill Urbanism</h4>
+                    <p class="text-slate-400 mt-4 leading-relaxed">Reducing the urban heat island effect via passive earth cooling and ensuring a functional zero-landfill reality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="logistics" class="py-32 px-10 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-20">
+            <div class="lg:w-1/2">
+                <h2 class="text-5xl font-black text-white mb-8 uppercase tracking-tighter">Zero-Emission <span class="text-sky-500">Logistics</span></h2>
+                <p class="text-slate-400 text-lg leading-relaxed mb-10">
+                    Our hydrogen-powered transport fleet ensures zero carbon output at the source. Complementing this, our AI-driven neighborhood carpooling algorithm reduces local school-run traffic by up to 60%.
+                </p>
+                <div class="flex gap-10">
+                    <div class="flex flex-col items-center"><i class="fas fa-bus-alt text-sky-400 text-5xl mb-4"></i><span class="text-xs font-bold uppercase tracking-widest">H2 Fleet</span></div>
+                    <div class="flex flex-col items-center"><i class="fas fa-microchip text-sky-400 text-5xl mb-4"></i><span class="text-xs font-bold uppercase tracking-widest">AI Logistics</span></div>
+                    <div class="flex flex-col items-center"><i class="fas fa-leaf text-sky-400 text-5xl mb-4"></i><span class="text-xs font-bold uppercase tracking-widest">Zero Impact</span></div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 glass-card p-16 rounded-[4rem] border-sky-500/30 text-center">
+                <h4 class="text-4xl font-black text-sky-400 mb-6">60% Traffic Drop</h4>
+                <p class="text-slate-300 text-lg italic">"Logistics designed to breathe with Dubai, not congest it. Moving students with the efficiency of light."</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-24 text-center border-t border-white/10">
+        <div class="flex flex-col items-center gap-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-sky-400 to-indigo-600 p-2 rounded-lg"><i class="fas fa-droplet text-white"></i></div>
+                <span class="text-3xl font-black text-white tracking-tighter uppercase">BAAM Academy</span>
+            </div>
+            <div class="flex gap-10 text-slate-500 text-sm font-bold uppercase tracking-widest">
+                <a href="#" class="hover:text-white transition">LinkedIn</a>
+                <a href="#" class="hover:text-white transition">Instagram</a>
+                <a href="#" class="hover:text-white transition">Twitter</a>
+            </div>
+            <p class="text-slate-600 text-[10px] font-black uppercase tracking-[1.5em] mt-10">© 2026 BLUE ACTION ACADEMY & MANAGEMENT • DUBAI</p>
+        </div>
+    </footer>
+
+    <script>
+        const body = document.getElementById('mainBody');
+        const themes = ['theme-midnight', 'theme-ocean', 'theme-charcoal'];
+        let currentTheme = 0;
+        
+        // Dynamic cycling of ambient lighting
+        setInterval(() => {
+            body.classList.remove(themes[currentTheme]);
+            currentTheme = (currentTheme + 1) % themes.length;
+            body.classList.add(themes[currentTheme]);
+        }, 6000); 
+    </script>
+</body>
+</html>
